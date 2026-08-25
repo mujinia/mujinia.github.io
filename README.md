@@ -12,7 +12,7 @@ mujinia の公開ページ。
   1日に2回（正典とミラー、両方向）見たため。
 - **コミットに個人名・個人のメールアドレスを入れない。** 公開履歴に残るため。
   作成者は `mujinia <mujinia@users.noreply.github.com>` で固定する。
-- 申し込みフォームが入るまで `<meta name="robots" content="noindex">` を外さない。
+- 受け口（Googleフォーム）を設置済み。noindex は 2026-08-25 に外した。
 
 ## 目的
 
