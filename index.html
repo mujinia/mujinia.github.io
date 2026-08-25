@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="40代の会社員が、働き方を自分で選べるようになるのは何歳からかを自分の数字で計算した記録。1回目の答えは年36%、前提を8回入れ替えて年5%台になりました。">
+<!-- ★受け口（申し込みフォーム）が入るまでは検索エンジンに載せない。フォームを入れたらこの1行を消す -->
+<meta name="robots" content="noindex">
+<title>計算が雑だっただけかもしれない</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+
+<style>
+  :root{
+    --ground:#F6F5F1;
+    --surface:#FFFFFF;
+    --sunk:#EBE9E3;
+    --ink:#1C1E1C;
+    --ink-2:#4A4E4A;
+    --ink-3:#7C807B;
+    --rule:#D6D4CC;
+    --rule-soft:#E4E2DA;
+    --deep:#1F4A3F;
+    --deep-soft:#DCE7E2;
+    --flag:#A8502B;
+    --flag-soft:#F2E3DB;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#141614;
+      --surface:#1D201D;
+      --sunk:#252924;
+      --ink:#EDEDE7;
+      --ink-2:#BCC0B9;
+      --ink-3:#868B84;
+      --rule:#343934;
+      --rule-soft:#292E29;
+      --deep:#79B8A2;
+      --deep-soft:#1A2A24;
+      --flag:#DE9271;
+      --flag-soft:#2C1E17;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#141614;
+    --surface:#1D201D;
+    --sunk:#252924;
+    --ink:#EDEDE7;
+    --ink-2:#BCC0B9;
+    --ink-3:#868B84;
+    --rule:#343934;
+    --rule-soft:#292E29;
+    --deep:#79B8A2;
+    --deep-soft:#1A2A24;
+    --flag:#DE9271;
+    --flag-soft:#2C1E17;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
+    font-size:16.5px;
+    line-height:1.95;
+    margin:0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:64px 22px 100px;display:flex;flex-direction:column;gap:52px;}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:11px;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;
+  }
+  h1{
+    font-family:"Shippori Mincho B1","Yu Mincho",serif;
+    font-weight:700;font-size:clamp(28px,5.6vw,44px);line-height:1.42;
+    letter-spacing:.01em;margin:14px 0 0;text-wrap:balance;
+  }
+  h2{
+    font-family:"Shippori Mincho B1","Yu Mincho",serif;
+    font-weight:700;font-size:clamp(19px,3vw,24px);line-height:1.5;
+    margin:0 0 4px;letter-spacing:.02em;
+  }
+  p{margin:0;}
+  section{display:flex;flex-direction:column;gap:18px;}
+  .lede{font-size:clamp(16px,2.3vw,18.5px);color:var(--ink-2);line-height:2.05;}
+  b{font-weight:700;color:var(--ink);}
+
+  /* the reveal */
+  .reveal{
+    background:var(--surface);border:1px solid var(--rule-soft);border-radius:5px;
+    padding:34px 30px;display:flex;flex-direction:column;gap:20px;
+  }
+  .rev-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .rev-item{display:flex;flex-direction:column;gap:5px;}
+  .rev-n{
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:clamp(30px,7vw,48px);font-weight:600;line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .rev-k{font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;}
+  .rev-arrow{font-size:22px;color:var(--ink-3);line-height:1;}
+  .rev-note{
+    font-size:13.5px;color:var(--ink-2);line-height:1.85;
+    border-top:1px solid var(--rule-soft);padding-top:16px;
+  }
+
+  .quiet{
+    background:var(--sunk);border-radius:5px;padding:22px 24px;
+    font-size:14.5px;line-height:1.9;color:var(--ink-2);
+  }
+  .quiet b{color:var(--ink);}
+
+  ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:13px;}
+  li{padding-left:20px;position:relative;font-size:15.5px;line-height:1.85;color:var(--ink-2);}
+  li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:1px;background:var(--deep);}
+  li b{color:var(--ink);}
+
+  .flagbox{
+    border-left:3px solid var(--flag);background:var(--flag-soft);
+    padding:20px 24px;border-radius:0 5px 5px 0;font-size:15px;line-height:1.9;
+  }
+  .flagbox b{color:var(--ink);}
+
+  .cta{
+    background:var(--deep-soft);border:1px solid var(--deep);
+    border-radius:5px;padding:30px 28px;display:flex;flex-direction:column;gap:14px;
+  }
+  .cta h2{margin:0;}
+  .cta p{font-size:15px;color:var(--ink-2);line-height:1.9;}
+  .cta .ask{
+    font-family:"Shippori Mincho B1","Yu Mincho",serif;
+    font-size:clamp(17px,2.8vw,21px);font-weight:700;color:var(--ink);line-height:1.7;
+  }
+
+  footer{
+    border-top:1px solid var(--rule);padding-top:22px;
+    font-size:12px;color:var(--ink-3);line-height:1.9;
+  }
+  footer b{color:var(--ink-2);}
+
+  @media (max-width:600px){ .wrap{padding:40px 18px 72px;gap:40px;} }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">定年まで今の働き方でいいのか、考えてみたい40代へ</div>
+    <h1>「無理だ」と思っていたのは、<br>計算が雑だっただけかもしれない</h1>
+    <p class="lede" style="margin-top:20px"><b>何歳から、どの働き方を選べるようになるのか。</b>それを自分の数字で出します。</p>
+  </header>
+
+  <section>
+    <p class="lede">
+      40代のある会社員が、「働き方を自分で選べるようになるのは何歳からか」を、自分の数字で計算しました。<br>
+      1回目の答えは、<b>年36%で運用しないと届かない</b>。つまり<b>無理</b>でした。
+    </p>
+    <p class="lede">
+      そこで終わっていたら、それが結論でした。<br>
+      でも、そこから<b>前提を8回入れ替えました</b>。
+    </p>
+
+    <div class="reveal">
+      <div class="rev-row">
+        <div class="rev-item"><div class="rev-n">36<span style="font-size:.5em">%</span></div><div class="rev-k">1回目の答え（必要な年利）</div></div>
+        <div class="rev-arrow">→</div>
+        <div class="rev-item"><div class="rev-n" style="color:var(--deep)">5<span style="font-size:.5em">%台</span></div><div class="rev-k">8回入れ替えた後</div></div>
+      </div>
+      <p class="rev-note">
+        <b>資産は1円も増えていません。日付も同じです。</b>変わったのは前提の精度だけ。
+        それでも答えは<b>12分の1</b>になりました。
+      </p>
+    </div>
+
+    <p class="lede">
+      多くの人は、<b>1回計算して「無理だ」と思って終わっています。</b><br>
+      答えを変えたのは、計算そのものではなく<b>そのあと前提を疑ったこと</b>でした。
+    </p>
+  </section>
+
+  <section>
+    <h2>なぜ、普通のシミュレーターでは出ないのか</h2>
+    <p>
+      金融機関のシミュレーターも、無料のFP相談も、<b>作り手が金融商品を売る側</b>です。
+      だから結論は、構造上どうしても<b>「積立を増やす」「利回りを上げる」</b>のどちらかに着地します。
+    </p>
+    <div class="flagbox">
+      ところが、この人の計算で<b>必要な利回りをいちばん下げたのは、2つとも1円も投資しない選択肢</b>でした。<br>
+      ひとつは<b>その日を数年後ろにずらすこと</b>。もうひとつは<b>時短で会社に残ること</b>。<br>
+      必要な利回りが、それだけで<b>8%台から5%台へ</b>落ちました。<br>
+      <b>この答えを無料で出す場所は、構造上どこにも存在しません。</b>
+    </div>
+  </section>
+
+  <section>
+    <h2>答えを大きく左右したのは、入力欄が無いものでした</h2>
+    <p>この人の計算で答えを大きく変えたのは、一般のシミュレーターに<b>そもそも欄が無い</b>項目ばかりでした。</p>
+    <ul>
+      <li><b>児童手当と自治体の給付</b>——子どもの人数と年齢で、累計は数百万円単位で変わる</li>
+      <li><b>高校の授業料</b>——<b>2026年4月に所得制限が完全撤廃</b>され、私立は年45万7,200円が上限に。在校生も対象だが<b>申請しないともらえない</b>。「うちは所得が高いから対象外」はもう当てはまらない</li>
+      <li><b>配偶者の基礎年金</b>——本人ぶんしか入れていない計算が多い</li>
+      <li><b>教育費がなくなる年</b>——支出が下がる年齢は人によって10年ずれる</li>
+      <li><b>老後の医療・介護</b>——「いくらかかるか分からない」ので飛ばされやすいが、<b>自己負担には制度上の上限がある</b>。読めないことと、無限であることは違う</li>
+<li><b>退職後の社会保険料</b>——在職中は天引きで見えないが、辞めると支出側に現れる。<b>入れ忘れると必要額が大きくずれる</b></li>
+      <li><b>住宅ローンの変動金利</b>——上がっても、返済額は数年間そのまま。<b>気づかないうちに元本の減りが遅れている</b></li>
+      <li><b>その据え置きが解除される年</b>——ある日から返済額が上がる。<b>その日付は計算できる</b></li>
+      <li><b>住宅ローン控除の上限</b>——新築と中古で限度額が違い、控除額が年数万円ずれる</li>
+    </ul>
+    <div class="quiet">
+      この人の場合、<b>最後の3つは自分でも把握していませんでした。</b>
+      調べた結果、「働き方を決める時期の半年後に、固定費が上がる」ことが分かりました。
+      <b>知っていれば計画に入れられます。知らなければ、入れられません。</b>
+    </div>
+  </section>
+
+  <section>
+    <h2>作ろうとしているもの</h2>
+    <ul>
+      <li><b>自分の数字で「何歳から選べるようになるか」を出す計算ツール</b></li>
+      <li><b>前提の疑い方</b>——どこを入れ替えると答えが動くか、順番つきで</li>
+      <li>フォームに全部入力させる形にはしません。<b>入力欄が増えるほど、誰も最後まで入力しないからです。</b>対話形式で、答えが変わりやすい順に聞きます</li>
+      <li>買い切り。月額にはしません</li>
+    </ul>
+    <div class="quiet">
+      <b>売っているのは計算結果ではなく、前提を疑う手順です。</b>
+      答えが「無理」に見えるとき、無理なのは目標ではなく、たいてい前提のほうなので。
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>まだ作っていません</h2>
+    <p>
+      これは販売ページではありません。<b>作る前に、欲しい人がいるかを確かめたくて置いています。</b>
+      需要が無ければ作りません。そのほうが、お互いの時間が無駄になりません。
+    </p>
+    <p class="ask">
+      「自分の場合はどうなるのか、計算してみたい」<br>と思われたら、そう教えてください。
+    </p>
+    <p>
+      いま知りたいのは、<b>欲しい人がいるかどうか</b>だけです。金額も時期も、まだ決めていません。
+    </p>
+  </section>
+
+  <footer>
+    <b>この文章について</b>：登場する計算は、書いている本人が実際に自分の家計で行ったものです。
+    数字の動き（年36%→年5%台、8%台→5%台）は実際に起きたことですが、誰にでも当てはまる保証はありません。
+    <b>試算の手順の話であって、投資助言ではありません。</b><br>
+    <b>制度について</b>：年金・税制・住宅ローン控除・各種手当の内容は、<b>すべて2025〜2026年時点のもの</b>です。
+    厚生年金の支給開始年齢は、かつて60歳から65歳へ引き上げられました。給付水準も、これから下がる見通しが示されています。
+    <b>本ページはそれらの将来を保証するものではありません。</b>実際の判断にあたっては、一次情報の最新の内容をご確認ください。<br>
+    <b>この段階について</b>：需要はまだ1件も確かめていません。このページがその確認です。
+  </footer>
+
+</div>
+
+</body>
+</html>
